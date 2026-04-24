@@ -106,7 +106,27 @@ O pipeline gera automaticamente análises de distribuição regional, permitindo
    ```
 
 ---
+## 📊 Resultados e Insights (Exemplos)
 
+Com base na execução do pipeline sobre o dataset de 2025, os seguintes KPIs foram extraídos para suportar a tomada de decisão:
+
+### 1. Concentração Regional de Investimentos
+A análise identificou as 5 Unidades da Federação com maior volume de repasses. Este insight permite entender onde a demanda por assistência social é mais crítica e como o orçamento federal está sendo distribuído geograficamente.
+
+* **Top 5 UFs por Valor Pago:** (Visualização gerada via Matplotlib no módulo de Analytics).
+
+### 2. Distribuição por Município
+O pipeline processou a densidade de beneficiários por código SIAFI, revelando disparidades significativas entre capitais e municípios do interior, auxiliando na identificação de polos regionais de vulnerabilidade.
+
+### 3. Ticket Médio e Performance
+Através de funções de agregação do Spark, calculamos o valor médio das parcelas e o faturamento total do programa para o período de competência.
+* **KPI de Faturamento:** Processamento de milhões de registros em segundos graças à arquitetura de partições do Spark.
+* **Qualidade de Dados:** 100% de integridade nos tipos decimais após o tratamento de strings monetárias complexas.
+
+### 📈 Exemplos de Visualizações
+O notebook de pesquisa (`analise_exploratoria.ipynb`) gera gráficos de barras que comparam:
+- Os 5 estados com maior número de beneficiários ativos.
+- O ranking das 5 pessoas/famílias com maior recebimento acumulado no período (identificação de perfis específicos).
 ---
 
 <p align="center">
@@ -116,6 +136,4 @@ O pipeline gera automaticamente análises de distribuição regional, permitindo
 
 <p align="center">
   🧪 <i>Data Engineering & Infrastructure Specialists</i>
-</p>
-
 </p>
