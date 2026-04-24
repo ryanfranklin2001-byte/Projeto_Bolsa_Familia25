@@ -3,3 +3,4 @@ venv
 dados/
 *.csv
 
+_Pycache__/
