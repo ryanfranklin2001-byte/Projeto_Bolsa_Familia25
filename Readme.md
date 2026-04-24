@@ -1,3 +1,6 @@
+
+
+```markdown
 # 📊 Análise de Dados do Bolsa Família com PySpark
 
 <p align="center">
@@ -8,49 +11,43 @@
 </p>
 
 ---
-
-## 🚀 Sobre o Projeto
-
-Este projeto realiza uma análise de dados do programa **Bolsa Família**, utilizando processamento distribuído com **PySpark**.
-
-A ideia principal é explorar grandes volumes de dados e extrair insights relevantes sobre distribuição de renda no Brasil 🇧🇷.
-
 ---
 
-## 🎯 Objetivos
+## 🛰️ Visão Geral do Sistema
 
-✔️ Analisar pagamentos por município
-✔️ Identificar estados com maior volume de recursos
-✔️ Explorar estatísticas dos benefícios
-✔️ Utilizar SQL dentro do Spark
-✔️ Trabalhar com dados em escala (Big Data)
+Este repositório contém uma solução de **Big Data de ponta a ponta** para processamento e análise dos dados socioeconômicos do programa Bolsa Família (2025). O projeto foi arquitetado para demonstrar competências avançadas em:
+* **Processamento Distribuído** com Apache Spark.
+* **Arquitetura de Código Modular** (Separation of Concerns).
+* **Otimização de Performance** (Shuffle tuning e Memory Management).
 
----
+## 📂 Arquitetura de Diretórios
 
-## 🧰 Tecnologias Utilizadas
-
-* 🐍 Python
-* ⚡ PySpark
-* 📊 Pandas
-* 📓 Jupyter Notebook
-
----
-
-## 📂 Estrutura do Projeto
-
-```
+```bash
 PROJETO BOLSA FAMILIA
 ├── 📁 dados
 ├── 📁 notebooks
 │   └── 📓 analise_exploratoria.ipynb
 ├── 📁 src
-│   └── 🐍 processamento.py
+│   └── 🐍 analise_dados.py
+│   └── 🐍 leitura_dados.py
+│   └── 🐍 tratamento_dados.py
 ├── 📁 venv
 ├── 📄 .gitignore
-└── 📄 Readme.md
+├── 📄 Readme.md
+└── 📄 Requeriments.txt
 ```
+└──
+## 🛠️ Stack Tecnológica
 
----
+| Componente | Tecnologia | Função |
+| :--- | :--- | :--- |
+| **Linguagem** | `Python 3.10+` | Core development |
+| **Processamento** | `Apache Spark (PySpark)` | Engine de processamento distribuído |
+| **Manipulação** | `Pandas` | Conversão para visualização de pequena escala |
+| **Data Viz** | `Matplotlib` | Geração de insights gráficos |
+| **Ambiente** | `Jupyter / Venv` | Desenvolvimento e experimentação |
+
+## 🚀 Implementação Técnica 
 
 ## 📥 Fonte dos Dados
 
@@ -62,150 +59,68 @@ https://portaldatransparencia.gov.br/download-de-dados/bolsa-familia-pagamentos?
 📌 Origem: Portal da Transparência - Governo Federal (GOV.BR)
 
 ---
+### 1. Governança e Ingestão (`leitura_dados.py`)
+O pipeline inicia com uma configuração otimizada de `SparkSession`. Foram aplicados ajustes de memória e paralelismo para evitar o gargalo de *shuffle*:
+-   `spark.driver.memory: 8g`
+-   `spark.sql.shuffle.partitions: 50`
 
-## ⚙️ Como Configurar o Ambiente
+### 2. Camada de Transformação (`tratamento_dados.py`)
+Foco em **Data Cleaning** e **Schema Enforcement**:
+-   Normalização de colunas para `snake_case`.
+-   Tratamento de strings monetárias complexas usando `regexp_replace`.
+-   Extração de dimensões temporais (`Ano/Mês`) para análise de séries.
 
-### 1️⃣ Instalar dependências
+### 3. Analytics Engine (`analise_dados.py`)
+Cálculo de KPIs de larga escala utilizando funções nativas do Spark SQL para máxima performance:
+-   Faturamento total e ticket médio por beneficiário.
+-   Agrupamentos geográficos (UF/Município).
+-   Ranking de distribuição de renda.
 
-```bash
-pip install pyspark pandas jupyter
-```
+## 📊 Insights & Visualizações
 
----
+O pipeline gera automaticamente análises de distribuição regional, permitindo identificar os polos de maior investimento governamental e a densidade de beneficiários por estado através de gráficos integrados.
 
-### 2️⃣ Configurar o Java (obrigatório)
+##  1 - ⚙️ Instalação e Uso
 
-Verifique se o Java está instalado:
+1. **Clonar e Configurar:**
+   ```bash
+   git clone [https://github.com/ryanfranklin2001-byte/projeto-bolsa-familia.git](https://github.com/ryanfranklin2001-byte/projeto-bolsa-familia.git)
 
-```bash
-java -version
-```
+   cd projeto-bolsa-familia
+   ```
 
-Caso não esteja, instale o **Java 17 LTS** e configure a variável `JAVA_HOME`.
+# 2. Instalar Dependências:
+  
+  ### ⚙️ Criando Ambiente Virtual
+  ```bash
+  python -m venv .venv
+  venv\Scripts\activate
+   ```
+   ## 🧠 Instalando Bibliotecas
+   ```bash
+   pip install pyspark pandas matplotlib Jupyter
 
----
+   ou
 
-## ▶️ Como Executar o Projeto
+   pip install -r requeriments.txt
+   ```
 
-### Passo 1: Iniciar o Jupyter
-
-```bash
-jupyter notebook
-```
-
----
-
-### Passo 2: Abrir o notebook
-
-```
-notebooks/Analise-Bolsa.ipynb
-```
-
----
-
-### Passo 3: Executar as células
-
-Execute célula por célula para acompanhar a análise 🔥
-
----
-
-## 🔍 Etapas da Análise
-
-### 📥 1. Leitura dos Dados
-
-* Arquivo CSV (`;` como separador)
-* Encoding `ISO-8859-1`
-* Schema automático
+# 3.Executar Pipeline:
+   ```bash
+   python analise_dados.py
+   ```
 
 ---
-
-### 🧹 2. Tratamento de Dados
-
-* Padronização de nomes de colunas
-* Conversão de valores monetários
-* Limpeza de dados inconsistentes
-
----
-
-### 📊 3. Análise por Município
-
-* Total de valores pagos 💰
-* Quantidade de beneficiários 👥
-
----
-
-### 🧠 4. Consultas SQL
-
-Uso de SQL diretamente no Spark:
-
-```sql
-SELECT UF, SUM(VALOR_PARCELA)
-FROM bolsa_familia
-GROUP BY UF
-```
-
----
-
-### 📈 5. Estatísticas
-
-* Média
-* Valor mínimo
-* Valor máximo
-
----
-
-### 🏆 6. Ranking
-
-Top municípios com maior volume de pagamentos
-
----
-
-## 📸 Exemplo de Resultado
-
-| Município | UF | Total Pago |
-| --------- | -- | ---------- |
-| Exemplo   | SP | 1.000.000  |
-
----
-
-## 💡 Insights Possíveis
-
-* 📍 Concentração de renda por região
-* 📊 Distribuição dos benefícios
-* 🏙️ Municípios mais dependentes do programa
-
----
-
-## 🚀 Possíveis Melhorias
-
-* 📊 Visualizações com Matplotlib / Seaborn
-* 🌐 Dashboard interativo (Streamlit / Power BI)
-* ⏳ Análise temporal
-* 🤖 Machine Learning
-
----
-
-## 🤝 Contribuição
-
-```bash
-git clone https://github.com/ryanfranklin2001-byte/Projeto-Bolsa-Familia/tree/master
-```
-
----
-
-## 📜 Licença
-
-Este projeto é de uso educacional 📚
-
----
-
-## 👨‍💻 Autor
-
-**Ryan Franklin Guedes de Araujo Silva**
-🎓 Analista de dados | Dados & Tecnologia
 
 ---
 
 <p align="center">
-  💡 Projeto focado em aprendizado de Big Data com PySpark
+  🚀 <strong>Core Engineering Team</strong><br>
+  Ryan Franklin • Mikael Nicolas • Wilson Ferreira • Samuel Duarte • Davi Santos
+</p>
+
+<p align="center">
+  🧪 <i>Data Engineering & Infrastructure Specialists</i>
+</p>
+
 </p>
