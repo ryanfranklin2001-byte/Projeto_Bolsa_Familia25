@@ -1,16 +1,12 @@
 
 
-```markdown
-# 📊 Análise de Dados do Bolsa Família com PySpark
+# ⚡ Data Engineering Pipeline | Bolsa Família Analysis 2025
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PySpark-Big%20Data-orange?style=for-the-badge&logo=apachespark">
-  <img src="https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python">
-  <img src="https://img.shields.io/badge/Jupyter-Notebook-orange?style=for-the-badge&logo=jupyter">
-  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Status-Production--Ready-00FFA3?style=for-the-badge&logo=github" alt="Status">
+  <img src="https://img.shields.io/badge/Engine-PySpark-E25A1C?style=for-the-badge&logo=apachespark" alt="Spark">
 </p>
 
----
 ---
 
 ## 🛰️ Visão Geral do Sistema
@@ -19,7 +15,6 @@ Este repositório contém uma solução de **Big Data de ponta a ponta** para pr
 * **Processamento Distribuído** com Apache Spark.
 * **Arquitetura de Código Modular** (Separation of Concerns).
 * **Otimização de Performance** (Shuffle tuning e Memory Management).
-
 ## 📂 Arquitetura de Diretórios
 
 ```bash
